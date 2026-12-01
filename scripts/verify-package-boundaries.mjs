@@ -233,6 +233,19 @@ try {
       rootConsumer,
     );
   }
+  for (const moduleMode of ['commonjs', 'module']) {
+    const load = (specifier) =>
+      moduleMode === 'module' ? `await import('${specifier}')` : `require('${specifier}')`;
+    run(
+      process.execPath,
+      [
+        ...(moduleMode === 'module' ? ['--input-type=module'] : []),
+        '-e',
+        `(async()=>{const h=${load('game-harness/render-probe')};let refused=false;try{h.createRenderFrameProbe({})}catch(e){refused=/active silent QA/.test(e.message)}if(!refused||typeof h.createWebGl2FrameTimer!=='function')throw new Error('invalid peer-free render probe')})()`,
+      ],
+      rootConsumer,
+    );
+  }
   run(
     join(rootConsumer, 'node_modules', '.bin', `game-harness-visual-battery${binSuffix}`),
     ['--help'],

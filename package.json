@@ -165,7 +165,17 @@
         "default": "./dist/cjs/android-webview.js"
       }
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./render-probe": {
+      "import": {
+        "types": "./dist/types/render-probe.d.ts",
+        "default": "./dist/esm/render-probe.js"
+      },
+      "require": {
+        "types": "./dist/types/render-probe.d.cts",
+        "default": "./dist/cjs/render-probe.js"
+      }
+    }
   },
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

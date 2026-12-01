@@ -90,6 +90,7 @@ describe('package peer boundaries', () => {
         './playwright',
         './playwright/xvfb-setup',
         './silent-qa',
+        './render-probe',
         './production-runtime',
         './chromium',
         './lighthouse',
@@ -177,5 +178,18 @@ describe('package peer boundaries', () => {
     expect(productionRuntimeSource).toContain(
       "powerPreference?: 'default' | 'high-performance' | 'low-power' | undefined;",
     );
+  });
+});
+
+// The diagnostic entry stays browser-side and peer-free.
+describe('render probe export', () => {
+  it('publishes both module formats and their matching declarations', () => {
+    expect(manifest.exports['./render-probe']).toEqual({
+      import: { types: './dist/types/render-probe.d.ts', default: './dist/esm/render-probe.js' },
+      require: { types: './dist/types/render-probe.d.cts', default: './dist/cjs/render-probe.js' },
+    });
+    const source = readFileSync(new URL('../src/render-probe.ts', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/from ['"](?:three|react|@react-three|node:)/);
+    expect(rootSource).not.toContain("'./render-probe.js'");
   });
 });
