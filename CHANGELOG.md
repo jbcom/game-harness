@@ -4,6 +4,13 @@ All notable changes are recorded here. Releases follow
 [Semantic Versioning](https://semver.org/) and are generated from Conventional
 Commits by release-please.
 
+## [1.8.0](https://github.com/jbcom/game-harness/compare/game-harness-v1.7.1...game-harness-v1.8.0) (2026-12-01)
+
+
+### Features
+
+* add silent renderer frame and GPU timing probes ([16b760d](https://github.com/jbcom/game-harness/commit/16b760ddd0228dd61b7d1687d30dda05f1c87821))
+
 ## [1.7.1](https://github.com/jbcom/game-harness/compare/game-harness-v1.7.0...game-harness-v1.7.1) (2026-11-24)
 
 
