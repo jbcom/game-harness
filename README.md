@@ -57,6 +57,8 @@ pnpm exec playwright install chromium
 pnpm add -D game-harness
 ```
 
+A peer-free browser diagnostic is available at `game-harness/render-probe`. It counts whole-frame renderer work and exposes optional nonblocking WebGL2 timing during active silent QA. Its caller retains render scheduling. See the [render probe contract](docs/architecture.md#render-frame-diagnostics).
+
 ## Quick start
 
 Activate the runtime-only mute before the application restores saved audio
